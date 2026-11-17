@@ -2,6 +2,60 @@ import { useEffect, useMemo, useState } from 'react';
 import { listIngestionFiles } from '../../api/ragApi';
 import { useFinancialPopup } from '../../context/FinancialPopupContext';
 
+const STATEMENT_BUCKET = 'funwai-resume.firebasestorage.app';
+const STATEMENT_CHECK_CONCURRENCY = 16;
+
+function filingTicker(item) {
+  return String(item.ticker || item.id?.split('_')[0] || '').trim().toUpperCase();
+}
+
+function incomeStatementUrl(ticker, year) {
+  const objectPath = `filings/${ticker}/${year}/statements/incomeStatement.json`;
+  return `https://firebasestorage.googleapis.com/v0/b/${STATEMENT_BUCKET}/o/${encodeURIComponent(objectPath)}`;
+}
+
+async function incomeStatementExists(ticker, year) {
+  const response = await fetch(incomeStatementUrl(ticker, year), { method: 'HEAD' });
+  return response.status !== 404;
+}
+
+async function findStatementFilingKeys(items) {
+  const pairs = [];
+  const seen = new Set();
+
+  for (const item of items) {
+    const ticker = filingTicker(item);
+    const year = item.year;
+    if (!ticker || !year) continue;
+    const key = `${ticker}-${year}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    pairs.push({ ticker, year, key });
+  }
+
+  const available = new Set();
+  let cursor = 0;
+
+  async function checkNext() {
+    while (cursor < pairs.length) {
+      const pair = pairs[cursor];
+      cursor += 1;
+      try {
+        if (await incomeStatementExists(pair.ticker, pair.year)) {
+          available.add(pair.key);
+        }
+      } catch {
+        // A failed check is not proof the file is missing, so keep the year.
+        available.add(pair.key);
+      }
+    }
+  }
+
+  const workers = Math.min(STATEMENT_CHECK_CONCURRENCY, pairs.length);
+  await Promise.all(Array.from({ length: workers }, () => checkNext()));
+  return available;
+}
+
 function formatUpdatedAt(value) {
   if (!value) return '—';
   const date = new Date(value);
@@ -13,11 +67,11 @@ function formatUpdatedAt(value) {
   });
 }
 
-function groupFilingsByTicker(items) {
+function groupFilingsByTicker(items, statementKeys) {
   const grouped = new Map();
 
   for (const item of items) {
-    const ticker = (item.ticker || item.id?.split('_')[0] || 'UNKNOWN').toUpperCase();
+    const ticker = filingTicker(item) || 'UNKNOWN';
     if (!grouped.has(ticker)) {
       grouped.set(ticker, {
         ticker,
@@ -42,7 +96,7 @@ function groupFilingsByTicker(items) {
     .map((entry) => ({
       ticker: entry.ticker,
       latestUpdatedAt: entry.latestUpdatedAt,
-      years: [...new Set(entry.filings.map((filing) => filing.year).filter(Boolean))].sort((a, b) => b - a),
+      years: [...new Set(entry.filings.map((filing) => filing.year).filter((year) => year && statementKeys.has(`${entry.ticker}-${year}`)))].sort((a, b) => b - a),
     }))
     .sort((a, b) => a.ticker.localeCompare(b.ticker));
 }
@@ -52,6 +106,7 @@ const TABLE_VISIBLE_ROWS = 8;
 const CompanyDataAvailability = () => {
   const { openFinancialPopup, searchLoading, loadingSelection, popupError, setPopupError } = useFinancialPopup();
   const [filings, setFilings] = useState([]);
+  const [statementKeys, setStatementKeys] = useState(() => new Set());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
@@ -62,11 +117,15 @@ const CompanyDataAvailability = () => {
 
     try {
       const data = await listIngestionFiles({ status: 'success', limit: 500, retries: 2 });
-      setFilings(data.items || []);
+      const items = data.items || [];
+      const keys = await findStatementFilingKeys(items);
+      setFilings(items);
+      setStatementKeys(keys);
     } catch (err) {
       console.error('Error fetching ingestion files:', err);
       setError(err.message || 'Failed to load company data availability.');
       setFilings([]);
+      setStatementKeys(new Set());
     } finally {
       setLoading(false);
     }
@@ -76,7 +135,10 @@ const CompanyDataAvailability = () => {
     loadFilings();
   }, []);
 
-  const groupedCompanies = useMemo(() => groupFilingsByTicker(filings), [filings]);
+  const groupedCompanies = useMemo(
+    () => groupFilingsByTicker(filings, statementKeys),
+    [filings, statementKeys]
+  );
 
   const filteredCompanies = useMemo(() => {
     const query = search.trim().toUpperCase();

@@ -1,5 +1,43 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './FinancialDataPopup.css';
+
+const SANKEY_BUCKET = 'funwai-resume.firebasestorage.app';
+const SANKEY_VERSION = '2';
+
+// Filings whose Sankey HTML was uploaded to filings/{ticker}/{year}/sankey/sankey.html.
+const INCOME_SANKEY_FILINGS = new Set([
+  'A-2025',
+  'AAPL-2025',
+  'ABBV-2025',
+  'ABNB-2025',
+  'ABT-2025',
+  'ACGL-2024',
+  'ACGL-2025',
+  'ACN-2025',
+  'ADBE-2025',
+  'ADI-2025',
+  'ADM-2024',
+  'ADM-2025',
+  'ADP-2025',
+  'ADSK-2025',
+  'ADSK-2026',
+  'AEE-2024',
+  'AEE-2025',
+  'AEP-2024',
+  'AEP-2025',
+  'AES-2024',
+  'AES-2025',
+]);
+
+function incomeSankeyUrl(ticker, year) {
+  const symbol = String(ticker || '').trim().toUpperCase();
+  const filingYear = String(year || '').trim();
+  if (!symbol || !filingYear || !INCOME_SANKEY_FILINGS.has(`${symbol}-${filingYear}`)) {
+    return null;
+  }
+  const objectPath = `filings/${symbol}/${filingYear}/sankey/sankey.html`;
+  return `https://firebasestorage.googleapis.com/v0/b/${SANKEY_BUCKET}/o/${encodeURIComponent(objectPath)}?alt=media&v=${SANKEY_VERSION}`;
+}
 
 const FinancialDataPopup = ({
   isOpen,
@@ -7,7 +45,12 @@ const FinancialDataPopup = ({
   financialData,
   companyName,
 }) => {
-  const [activeTab, setActiveTab] = useState('income');
+  const [activeTab, setActiveTab] = useState('sankey');
+  const sankeyUrl = incomeSankeyUrl(financialData?.ticker, financialData?.filing_year);
+
+  useEffect(() => {
+    setActiveTab(sankeyUrl ? 'sankey' : 'income');
+  }, [financialData, sankeyUrl]);
 
   if (!isOpen) return null;
 
@@ -211,6 +254,15 @@ const FinancialDataPopup = ({
           <div className="financial-popup-main-content">
             <div className="financial-data-section">
               <div className="financial-tabs">
+                {sankeyUrl && (
+                  <button
+                    type="button"
+                    className={`tab-button ${activeTab === 'sankey' ? 'active' : ''}`}
+                    onClick={() => setActiveTab('sankey')}
+                  >
+                    Sankey diagrams
+                  </button>
+                )}
                 <button
                   type="button"
                   className={`tab-button ${activeTab === 'income' ? 'active' : ''}`}
@@ -230,6 +282,13 @@ const FinancialDataPopup = ({
               </div>
 
               <div className="tab-content">
+                {activeTab === 'sankey' && sankeyUrl && (
+                  <iframe
+                    className="income-sankey-frame"
+                    title={`${financialData.ticker} ${financialData.filing_year} Sankey diagram`}
+                    src={sankeyUrl}
+                  />
+                )}
                 {activeTab === 'income' && renderIncomeStatementTable()}
                 {activeTab === 'cashflow' && renderCashFlowTable()}
               </div>
