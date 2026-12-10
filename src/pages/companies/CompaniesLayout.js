@@ -1,7 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom';
 
 const COMPANIES_SECTIONS = [
-  { label: 'Individual Companies', to: '/Companies/individual' },
   { label: 'Company Data Availability', to: '/Companies/data-availability' },
 ];
 

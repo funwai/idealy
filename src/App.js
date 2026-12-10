@@ -5,7 +5,6 @@ import { auth } from './firebase/config';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import About from './pages/About';
 import Companies from './pages/Companies';
-import IndividualCompanies from './pages/companies/IndividualCompanies';
 import CompanyDataAvailability from './pages/companies/CompanyDataAvailability';
 import Insights from './insights/Insights';
 import TextType from './components/TextType';
@@ -140,7 +139,7 @@ function AppContent() {
               Home
             </Link>
             <Link 
-              to="/Companies/individual"
+              to="/Companies/data-availability"
               className={`companies-link ${location.pathname.startsWith('/Companies') ? 'active' : ''}`}
             >
               Companies
@@ -317,12 +316,12 @@ function AppContent() {
         <Route path="/About" element={<About />} />
         <Route path="/about" element={<Navigate to="/About" replace />} />
         <Route path="/Companies" element={<Companies />}>
-          <Route index element={<Navigate to="/Companies/individual" replace />} />
-          <Route path="individual" element={<IndividualCompanies />} />
+          <Route index element={<Navigate to="/Companies/data-availability" replace />} />
+          <Route path="individual" element={<Navigate to="/Companies/data-availability" replace />} />
           <Route path="data-availability" element={<CompanyDataAvailability />} />
         </Route>
-        <Route path="/companies" element={<Navigate to="/Companies/individual" replace />} />
-        <Route path="/companies/*" element={<Navigate to="/Companies/individual" replace />} />
+        <Route path="/companies" element={<Navigate to="/Companies/data-availability" replace />} />
+        <Route path="/companies/*" element={<Navigate to="/Companies/data-availability" replace />} />
         <Route path="/Insights" element={<Insights />} />
         <Route path="/insights" element={<Navigate to="/Insights" replace />} />
       </Routes>
