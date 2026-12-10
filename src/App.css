@@ -494,6 +494,20 @@ body {
   width: 100%;
 }
 
+.company-search-layout--matched .url-input,
+.company-search-layout--matched .chat-input-wrapper {
+  grid-row: 2;
+}
+
+.kurio-action-section .chat-section .company-match {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin: 0;
+  color: #0E2B4D;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
 .kurio-action-section .chat-section {
   display: contents;
 }

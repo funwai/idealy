@@ -99,6 +99,18 @@
   background-color: white;
 }
 
+.chat-input-wrapper--locked,
+.chat-input-wrapper--locked:hover,
+.chat-input-wrapper--locked:focus-within {
+  border-color: #0E2B4D;
+  background: rgba(14, 43, 77, 0.04);
+  box-shadow: none;
+}
+
+.chat-input:disabled {
+  cursor: not-allowed;
+}
+
 .chat-input {
   flex: 1;
   border: none;

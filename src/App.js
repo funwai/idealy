@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { BrowserRouter, Routes, Route, Link, useLocation, Navigate } from 'react-router-dom';
 import './App.css';
 import { auth } from './firebase/config';
@@ -12,6 +12,8 @@ import TextType from './components/TextType';
 import KurioAiChat from './components/KurioAiChat';
 import { FinancialPopupProvider, useFinancialPopup } from './context/FinancialPopupContext';
 import { KurioChatProvider, useKurioChat } from './context/KurioChatContext';
+import { useSp500Companies } from './data/useSp500Companies';
+import { matchSp500Company } from './data/sp500Match';
 
 function AppContent() {
   const location = useLocation();
@@ -32,6 +34,11 @@ function AppContent() {
   
   // Kurio input state (company search)
   const [companyName, setCompanyName] = useState('');
+  const sp500Companies = useSp500Companies();
+  const companyMatch = useMemo(
+    () => matchSp500Company(sp500Companies, companyName, chatMessage),
+    [sp500Companies, companyName, chatMessage]
+  );
   
   // Audio player state
   const [isPlaying, setIsPlaying] = useState(false);
@@ -274,10 +281,10 @@ function AppContent() {
               </h2>
               
               <div className="input-container">
-                <div className="company-search-layout">
+                <div className={`company-search-layout${companyMatch ? ' company-search-layout--matched' : ''}`}>
                   <input
                     type="text"
-                    placeholder="Ticker (e.g. AAPL)"
+                    placeholder="Ticker or company (e.g. AAPL or Apple)"
                     value={companyName}
                     onChange={(e) => handleCompanyNameChange(e.target.value)}
                     className="url-input"
@@ -290,7 +297,8 @@ function AppContent() {
                     chatError={chatError}
                     chatResponse={chatResponse}
                     handleSendMessage={handleSendMessage}
-                    companyTicker={companyName}
+                    companyTicker={companyMatch?.symbol || ''}
+                    companyMatch={companyMatch}
                   />
                 </div>
 

@@ -10,7 +10,8 @@ export function KurioChatProvider({ children }) {
   const [chatResponse, setChatResponse] = useState('');
 
   const handleSendMessage = useCallback(async (message, ticker) => {
-    if (!message || !message.trim()) {
+    const normalizedTicker = (ticker || '').trim();
+    if (!message || !message.trim() || !normalizedTicker) {
       return;
     }
 
@@ -20,7 +21,7 @@ export function KurioChatProvider({ children }) {
 
     try {
       const result = await askQuestion(message.trim(), {
-        ticker: ticker || null,
+        ticker: normalizedTicker,
       });
       setChatResponse(result.answer);
       setChatMessage('');
