@@ -281,7 +281,10 @@ function AppContent() {
               </h2>
               
               <div className="input-container">
-                <div className={`company-search-layout${companyMatch ? ' company-search-layout--matched' : ''}`}>
+                <p className="company-match" role="status">
+                  {companyMatch?.label || ''}
+                </p>
+                <div className="company-search-layout">
                   <input
                     type="text"
                     placeholder="Ticker or company (e.g. AAPL or Apple)"

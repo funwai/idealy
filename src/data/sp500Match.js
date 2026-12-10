@@ -105,7 +105,12 @@ function questionSymbol(companies, question) {
 }
 
 function companyTitle(security) {
-  return String(security || '').replace(/\s*\(Class [^)]+\)\s*$/i, '').trim();
+  const names = String(security || '')
+    .replace(/\s*\(Class [^)]+\)/gi, '')
+    .split(',')
+    .map((part) => part.trim())
+    .filter(Boolean);
+  return [...new Set(names)].join(', ');
 }
 
 function present(company, symbol) {

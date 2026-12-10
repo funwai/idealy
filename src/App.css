@@ -494,18 +494,16 @@ body {
   width: 100%;
 }
 
-.company-search-layout--matched .url-input,
-.company-search-layout--matched .chat-input-wrapper {
-  grid-row: 2;
-}
-
-.kurio-action-section .chat-section .company-match {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  margin: 0;
+.input-container .company-match {
+  min-height: 1.1rem;
+  margin: 0 0 0.35rem;
   color: #0E2B4D;
-  font-size: 0.95rem;
+  font-size: 0.8rem;
   font-weight: 500;
+  line-height: 1.1rem;
+  text-align: left;
+  width: 14.5rem;
+  max-width: 100%;
 }
 
 .kurio-action-section .chat-section {

@@ -13,16 +13,13 @@ const KurioAiChat = ({
   const ticker = companyTicker.trim();
   const canAsk = Boolean(ticker) && !chatLoading;
   const placeholder = ticker
-    ? 'Ask about any company (e.g. How much tax did Apple pay in 2025?)'
+    ? 'Ask about any company (e.g. How much tax did this company pay in 2025?)'
     : companyMatch?.symbols?.length > 1
       ? `Enter ${companyMatch.symbols.join(' or ')} to choose a share class`
       : 'Enter a ticker first';
 
   return (
     <div className="chat-section">
-      {companyMatch && (
-        <p className="company-match" role="status">{companyMatch.label}</p>
-      )}
       <div className={`chat-input-wrapper${ticker ? '' : ' chat-input-wrapper--locked'}`}>
         <input
           type="text"
