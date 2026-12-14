@@ -288,6 +288,7 @@ const Insights = () => {
   const [insights, setInsights] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [activeId, setActiveId] = useState('');
 
   useEffect(() => {
     const contentType = process.env.REACT_APP_CONTENTFUL_INSIGHTS_TYPE_ID;
@@ -441,6 +442,43 @@ const Insights = () => {
     loadInsights();
   }, []);
 
+  useEffect(() => {
+    if (!insights.length) {
+      return undefined;
+    }
+
+    const elements = insights
+      .map((insight) => document.getElementById(`insight-${insight.id}`))
+      .filter(Boolean);
+
+    if (!elements.length) {
+      return undefined;
+    }
+
+    setActiveId(insights[0].id);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) {
+          setActiveId(visible[0].target.id.replace(/^insight-/, ''));
+        }
+      },
+      { rootMargin: '-15% 0px -55% 0px', threshold: [0.15, 0.4] }
+    );
+
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [insights]);
+
+  const scrollToInsight = (event, id) => {
+    event.preventDefault();
+    document.getElementById(`insight-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setActiveId(id);
+  };
+
   const formatDate = (value) => {
     if (!value) return '';
     try {
@@ -543,9 +581,27 @@ const Insights = () => {
         )}
 
         {!loading && !error && insights.length > 0 && (
-          <div className="insights-grid">
+          <div className="insights-layout">
+            <nav className="insights-nav" aria-label="Articles">
+              <p className="insights-nav-label">Articles</p>
+              <ul className="insights-nav-list">
+                {insights.map((insight) => (
+                  <li key={insight.id}>
+                    <a
+                      href={`#insight-${insight.id}`}
+                      className={`insights-nav-link${activeId === insight.id ? ' is-active' : ''}`}
+                      aria-current={activeId === insight.id ? 'true' : undefined}
+                      onClick={(event) => scrollToInsight(event, insight.id)}
+                    >
+                      {insight.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="insights-list">
             {insights.map((insight) => (
-              <article className="insight-card" key={insight.id}>
+              <article className="insight-article" id={`insight-${insight.id}`} key={insight.id}>
                 {insight.heroImage && (
                   <div className="insight-card-image">
                     <img src={insight.heroImage} alt={insight.title} />
@@ -704,6 +760,7 @@ const Insights = () => {
                 </div>
               </article>
             ))}
+            </div>
           </div>
         )}
       </div>

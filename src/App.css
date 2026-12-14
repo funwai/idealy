@@ -1418,7 +1418,7 @@ body {
 
 .insights-container {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1180px;
 }
 
 .insights-header {
@@ -1453,31 +1453,98 @@ body {
   color: #b3261e;
 }
 
-.insights-grid {
+.insights-layout {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
 }
 
-.insight-card {
-  background: #ffffff;
-  border-radius: 18px;
-  box-shadow: 0 15px 35px rgba(43, 37, 75, 0.08);
-  overflow: hidden;
+.insights-nav {
+  position: sticky;
+  top: 104px;
+  max-height: calc(100vh - 128px);
+  overflow-y: auto;
+  background: rgba(252, 255, 255, 0.94);
+  padding: 16px 8px 16px 0;
+}
+
+.insights-nav-label {
+  margin: 0 0 12px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.18rem;
+  font-size: 0.75rem;
+  color: #a47f58;
+}
+
+.insights-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(31, 16, 56, 0.05);
+  gap: 2px;
+}
+
+.insights-nav-link {
+  display: block;
+  padding: 8px 12px;
+  color: #1c1533;
+  text-decoration: none;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  border-left: 2px solid transparent;
+}
+
+.insights-nav-link:hover,
+.insights-nav-link:focus-visible {
+  color: #a47f58;
+}
+
+.insights-nav-link.is-active {
+  color: #a47f58;
+  font-weight: 600;
+  border-left-color: #a47f58;
+}
+
+.insights-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: rgba(252, 255, 255, 0.94);
+  padding: 28px 32px 8px;
+}
+
+.insight-article {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 40px;
+  margin: 0 0 40px;
+  border-bottom: 1px solid rgba(28, 21, 51, 0.12);
+  scroll-margin-top: 110px;
+}
+
+.insight-article:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .insight-card-image img {
   width: 100%;
-  height: 200px;
-  object-fit: cover;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
   display: block;
 }
 
 .insight-card-body {
-  padding: 20px 24px 28px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -1502,8 +1569,8 @@ body {
   color: #746c8a;
 }
 
-.insight-card h3 {
-  font-size: 1.5rem;
+.insight-article h3 {
+  font-size: 1.75rem;
   margin: 0;
   color: #1c1533;
 }
@@ -1798,8 +1865,16 @@ body {
     font-size: 2.4rem;
   }
 
-  .insight-card-body {
-    padding: 20px;
+  .insights-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .insights-nav {
+    position: static;
+    max-height: none;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(28, 21, 51, 0.12);
   }
 }
 
