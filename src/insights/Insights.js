@@ -289,6 +289,7 @@ const Insights = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [activeId, setActiveId] = useState('');
+  const [zoomedImage, setZoomedImage] = useState(null);
 
   useEffect(() => {
     const contentType = process.env.REACT_APP_CONTENTFUL_INSIGHTS_TYPE_ID;
@@ -473,6 +474,23 @@ const Insights = () => {
     return () => observer.disconnect();
   }, [insights]);
 
+  useEffect(() => {
+    if (!zoomedImage) {
+      return undefined;
+    }
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setZoomedImage(null);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [zoomedImage]);
+
+  const openZoomedImage = (src, alt) => {
+    setZoomedImage({ src, alt: alt || 'Image' });
+  };
+
   const scrollToInsight = (event, id) => {
     event.preventDefault();
     document.getElementById(`insight-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -532,13 +550,21 @@ const Insights = () => {
         
         // Handle image assets
         if (contentType?.startsWith('image/')) {
+          const alt = asset.fields.title || asset.fields.description || 'Image';
           return (
             <div className="rich-text-embedded-image">
-              <img
-                src={fullUrl}
-                alt={asset.fields.title || asset.fields.description || 'Image'}
-                className="rich-text-image"
-              />
+              <button
+                type="button"
+                className="insight-image-button"
+                onClick={() => openZoomedImage(fullUrl, alt)}
+                aria-label={`Enlarge ${alt}`}
+              >
+                <img
+                  src={fullUrl}
+                  alt={alt}
+                  className="rich-text-image"
+                />
+              </button>
             </div>
           );
         }
@@ -604,7 +630,14 @@ const Insights = () => {
               <article className="insight-article" id={`insight-${insight.id}`} key={insight.id}>
                 {insight.heroImage && (
                   <div className="insight-card-image">
-                    <img src={insight.heroImage} alt={insight.title} />
+                    <button
+                      type="button"
+                      className="insight-image-button"
+                      onClick={() => openZoomedImage(insight.heroImage, insight.title)}
+                      aria-label={`Enlarge ${insight.title}`}
+                    >
+                      <img src={insight.heroImage} alt={insight.title} />
+                    </button>
                   </div>
                 )}
                 <div className="insight-card-body">
@@ -764,6 +797,17 @@ const Insights = () => {
           </div>
         )}
       </div>
+      {zoomedImage && (
+        <div
+          className="insight-zoom"
+          role="dialog"
+          aria-modal="true"
+          aria-label={zoomedImage.alt}
+          onClick={() => setZoomedImage(null)}
+        >
+          <img src={zoomedImage.src} alt={zoomedImage.alt} />
+        </div>
+      )}
     </div>
   );
 };

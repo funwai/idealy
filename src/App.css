@@ -1794,6 +1794,29 @@ body {
   text-align: center;
 }
 
+.insight-image-button {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.rich-text-embedded-image .insight-image-button {
+  max-width: 70%;
+}
+
+.rich-text-embedded-image .rich-text-image {
+  max-width: 100%;
+  width: 100%;
+}
+
+.insight-card-image .insight-image-button {
+  display: block;
+  width: 100%;
+}
+
 .rich-text-image {
   max-width: 70%;
   width: auto;
@@ -1802,6 +1825,28 @@ body {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   display: block;
   margin: 0 auto;
+}
+
+.insight-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 32px 32px;
+  background: rgba(28, 21, 51, 0.55);
+  cursor: zoom-out;
+}
+
+.insight-zoom img {
+  max-width: min(920px, 86vw);
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  cursor: zoom-out;
 }
 
 .rich-text-embedded-asset {
