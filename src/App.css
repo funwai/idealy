@@ -1608,11 +1608,20 @@ body {
   font-size: 0.95rem;
 }
 
+.insight-summary table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.95rem;
+}
+
+.insight-summary th,
+.insight-summary td,
 .insight-table th,
 .insight-table td {
   padding: 0.75rem;
   text-align: left;
-  border-bottom: 1px solid rgba(28, 21, 51, 0.08);
+  border: 1px solid #5e5a68;
 }
 
 .insight-table th {
@@ -1631,7 +1640,7 @@ body {
 }
 
 .insight-table tr:last-child td {
-  border-bottom: none;
+  border-bottom: 1px solid #5e5a68;
 }
 
 .insight-table td {
