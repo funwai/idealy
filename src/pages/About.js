@@ -65,19 +65,14 @@ function About() {
             </p>
           </div>
           <p>
-            If you've ever been curious about what people get up to in their jobs or how companies generate their revenue, we've got you covered.
-            KURIO is an AI-powered platform that helps unravel what it's really like to work in different professions and how companies make money.
-            We use a combination of publicly available data and user-generated content to provide real insights into various jobs and careers.
-            We also use publicly available financial data to help you understand how companies make money and how they spend it.
-            Lastly, we also allow you to share your own experiences and insights with the community so we can shed more light on the world of work and business.
+            If you have ever wondered how a seemingly free service, such as browsing videos on the web, can ultimately be profitable for the video creator or thought about how the profit and losses of a company compare against that of a government, you've come to the right place. These individual 'kurios' (kernels of what could be more elaborate questions) are often shrugged off as mere inconveniences at an arbitrary point in time. For each of these kurios, we nourish these kernels with necessary numbers and analytics, such that they can lead to insights and general business awareness.
           </p>
         </section>
 
         <section className="about-section">
           <h2>Our Mission</h2>
           <p>
-            Our mission is simple - clarity on what people do in different roles, and on how companies generate and spend money.
-            We want you to be conscious of the purpose of different roles to a company, and ultimately to share with you authentic facts and figures about work!
+            Our mission is to provide data-driven, unbiased insights into global companies that you may interact with on a regular basis. There may be hundreds of millions of companies and institutions in the world, but they are by no means all unique - we aim to uncover patterns about these companies that naturally emerge.
           </p>
         </section>
 
@@ -85,20 +80,26 @@ function About() {
           <h2>How It Works</h2>
           <div className="features-grid">
             <div className="feature">
-              <h3>Learn from other KURIO-us minds</h3>
-              <p>Users can dive deep into the daily lives of people in different roles as well as learn about how companies operate, without the unnecessary businss jargon</p>
+              <h3>Ask Kurio</h3>
+              <p>
+                Enter a ticker or company name, then ask a question.
+                The answer comes from that company's 10-K.
+                <Link to="/" className="clickable-text"> Ask a question</Link>
+              </p>
             </div>
             <div className="feature">
-              <h3>Contribute to the mission</h3>
-              <p>If you'd like to contribute to KURIO's mission, <Link to="/" className="clickable-text">tell us</Link> about your day-to-day and your job title. That's all we need - Our AI will read your entry and pick out the bits we need to inform other KURIO-us minds</p>
+              <h3>Check the filings</h3>
+              <p>
+                The Companies page lists which companies and years are available, and opens the financial statements.
+                <Link to="/Companies/data-availability" className="clickable-text"> See the filings</Link>
+              </p>
             </div>
             <div className="feature">
-              <h3>Learn from the open web</h3>
-              <p>At KURIO we are always searching for up-to-date descriptions of roles and companies. Once we find them we'll also add them to our knowledge-base - Have a browse and hear from the people who are already in the roles themselves</p>
-            </div>
-            <div className="feature">
-              <h3>Learn about Companies</h3>
-              <p>Whether it is providing plumbing services or selling ice cream - our knowledge-base of companies is ever-expanding. Learn how companies make and spend money - and understand your role as a consumer in the process</p>
+              <h3>Read the insights</h3>
+              <p>
+                The Insights page holds the articles on companies, indexes, and how money moves through a business.
+                <Link to="/Insights" className="clickable-text"> Read the articles</Link>
+              </p>
             </div>
           </div>
         </section>
