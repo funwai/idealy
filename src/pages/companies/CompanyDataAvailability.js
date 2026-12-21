@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { listIngestionFiles } from '../../api/ragApi';
 import { useFinancialPopup } from '../../context/FinancialPopupContext';
+import { useSp500Companies } from '../../data/useSp500Companies';
+import { matchSp500Company } from '../../data/sp500Match';
 
 const STATEMENT_BUCKET = 'funwai-resume.firebasestorage.app';
 const STATEMENT_CHECK_CONCURRENCY = 16;
@@ -110,6 +112,11 @@ const CompanyDataAvailability = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
+  const sp500Companies = useSp500Companies();
+  const companyMatch = useMemo(
+    () => matchSp500Company(sp500Companies, search, ''),
+    [sp500Companies, search]
+  );
 
   const loadFilings = async () => {
     setLoading(true);
@@ -171,14 +178,17 @@ const CompanyDataAvailability = () => {
 
       <div className="data-availability-toolbar">
         <label htmlFor="ticker-search">Search by ticker</label>
-        <input
-          id="ticker-search"
-          type="search"
-          placeholder="e.g. AAPL"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="data-availability-search"
-        />
+        <div className="data-availability-search-field">
+          <p className="company-match" role="status">{companyMatch?.label || ''}</p>
+          <input
+            id="ticker-search"
+            type="search"
+            placeholder="e.g. AAPL"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="data-availability-search"
+          />
+        </div>
       </div>
 
       {error && (
