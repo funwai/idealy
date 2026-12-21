@@ -821,6 +821,44 @@ body {
   margin-bottom: 1rem;
 }
 
+.data-source-logos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 36px;
+  align-items: center;
+  justify-items: center;
+  margin-top: 0.5rem;
+}
+
+.data-source-logo-cell {
+  width: 200px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.data-source-logo {
+  display: block;
+  width: 200px;
+  height: 80px;
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (max-width: 768px) {
+  .data-source-logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+
+  .data-source-logo-cell,
+  .data-source-logo {
+    width: 140px;
+    height: 56px;
+  }
+}
+
 .features-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));

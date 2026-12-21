@@ -1,5 +1,20 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import secLogo from '../data-sources/matrix/sec.png';
+import beaLogo from '../data-sources/matrix/bea.png';
+import companiesHouseLogo from '../data-sources/matrix/companies-house.png';
+import onsLogo from '../data-sources/matrix/ons.png';
+import wikipediaLogo from '../data-sources/matrix/wikipedia.png';
+import guardianLogo from '../data-sources/matrix/guardian.png';
+
+const DATA_SOURCE_LOGOS = [
+  { src: secLogo, alt: 'U.S. Securities and Exchange Commission' },
+  { src: beaLogo, alt: 'Bureau of Economic Analysis' },
+  { src: companiesHouseLogo, alt: 'Companies House' },
+  { src: onsLogo, alt: 'Office for National Statistics' },
+  { src: wikipediaLogo, alt: 'Wikipedia' },
+  { src: guardianLogo, alt: 'The Guardian' },
+];
 
 function About() {
   // Vanta.js background effect
@@ -65,7 +80,7 @@ function About() {
             </p>
           </div>
           <p>
-            If you have ever wondered how a seemingly free service, such as browsing videos on the web, can ultimately be profitable for the video creator or thought about how the profit and losses of a company compare against that of a government, you've come to the right place. These individual 'kurios' (kernels of what could be more elaborate questions) are often shrugged off as mere inconveniences at an arbitrary point in time. For each of these kurios, we nourish these kernels with necessary numbers and analytics, such that they can lead to insights and general business awareness.
+            If you've ever wondered how a seemingly free service, such as browsing videos on the web, can ultimately be profitable for the video creator or thought about how the profit and losses of a company compare against that of a government, you've come to the right place. These individual 'kurios' (kernels of what could be more elaborate questions) are often shrugged off as mere inconveniences at an arbitrary point in time. For each of these kurios, we nourish these kernels with necessary numbers and analytics, such that they can lead to insights and general business awareness.
           </p>
         </section>
 
@@ -77,7 +92,26 @@ function About() {
         </section>
 
         <section className="about-section">
-          <h2>How It Works</h2>
+          <h2>Our Data Sources</h2>
+          <p>
+            We endeavour to use only publicly available data where appropriate and cross-check our sources. Some example data sources are as below:
+          </p>
+          <div className="data-source-logos">
+            {DATA_SOURCE_LOGOS.map((logo) => (
+              <div key={logo.alt} className="data-source-logo-cell">
+                <img
+                  src={logo.src}
+                  loading="lazy"
+                  alt={logo.alt}
+                  className="data-source-logo"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="about-section">
+          <h2>Check out our features</h2>
           <div className="features-grid">
             <div className="feature">
               <h3>Ask Kurio</h3>
