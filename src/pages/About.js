@@ -80,7 +80,7 @@ function About() {
             </p>
           </div>
           <p>
-            If you've ever wondered how a seemingly free service, such as browsing videos on the web, can ultimately be profitable for the video creator or thought about how the profit and losses of a company compare against that of a government, you've come to the right place. These individual 'kurios' (kernels of what could be more elaborate questions) are often shrugged off as mere inconveniences at an arbitrary point in time. For each of these kurios, we nourish these kernels with necessary numbers and analytics, such that they can lead to insights and general business awareness.
+            Have you ever questioned how a business is able to stay profitable? For example, how do all-you-can-eat buffets operate? What about music streaming services? We often shrug off our curiosity and go about our day - at Kurio we want to dive deeper into the data that can help answer these questions - and in doing so, ultimately improve your knowledge of how business operate and where you as a consumer fit into the overall ecosystem.
           </p>
         </section>
 
@@ -122,14 +122,14 @@ function About() {
               </p>
             </div>
             <div className="feature">
-              <h3>Check the filings</h3>
+              <h3>Check Company Cashflow and Income Statements</h3>
               <p>
                 The Companies page lists which companies and years are available, and opens the financial statements.
                 <Link to="/Companies/data-availability" className="clickable-text"> See the filings</Link>
               </p>
             </div>
             <div className="feature">
-              <h3>Read the insights</h3>
+              <h3>Improve your Corporate Intelligence</h3>
               <p>
                 The Insights page holds the articles on companies, indexes, and how money moves through a business.
                 <Link to="/Insights" className="clickable-text"> Read the articles</Link>

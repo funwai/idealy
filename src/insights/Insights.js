@@ -448,30 +448,25 @@ const Insights = () => {
       return undefined;
     }
 
-    const elements = insights
-      .map((insight) => document.getElementById(`insight-${insight.id}`))
-      .filter(Boolean);
-
-    if (!elements.length) {
-      return undefined;
-    }
-
-    setActiveId(insights[0].id);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) {
-          setActiveId(visible[0].target.id.replace(/^insight-/, ''));
+    const updateActiveArticle = () => {
+      const marker = 160;
+      let currentId = insights[0].id;
+      insights.forEach((insight) => {
+        const element = document.getElementById(`insight-${insight.id}`);
+        if (element && element.getBoundingClientRect().top <= marker) {
+          currentId = insight.id;
         }
-      },
-      { rootMargin: '-15% 0px -55% 0px', threshold: [0.15, 0.4] }
-    );
+      });
+      setActiveId((previousId) => (previousId === currentId ? previousId : currentId));
+    };
 
-    elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    updateActiveArticle();
+    window.addEventListener('scroll', updateActiveArticle, { passive: true });
+    window.addEventListener('resize', updateActiveArticle);
+    return () => {
+      window.removeEventListener('scroll', updateActiveArticle);
+      window.removeEventListener('resize', updateActiveArticle);
+    };
   }, [insights]);
 
   useEffect(() => {
@@ -596,7 +591,7 @@ const Insights = () => {
       <div className="insights-container">
         <header className="insights-header">
           <p className="eyebrow">Latest from the KURIO team</p>
-          <h1>Business Insights</h1>
+          <h1>Corporate Intelligence</h1>
         </header>
 
         {loading && <div className="insights-status">Loading insights from Contentful...</div>}
